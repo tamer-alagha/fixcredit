@@ -51,3 +51,9 @@ Watch for the FixCredit promo video on the FixCredit YouTube channel (link to be
 - Contact: fixcredit@muse.ai
 
 FXCR is a service credit for IT support. It is not an investment and carries no promise of profit.
+
+## Listed on Coinranking
+
+FixCredit (FXCR) is listed on Coinranking: https://coinranking.com/coin/Fz79KtVC5+fixcredit-fxcr
+
+- Total supply: 10,000 FXCR
