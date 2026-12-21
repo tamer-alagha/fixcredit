@@ -35,3 +35,19 @@ FXCR is a service credit for IT support. It is not an investment and carries no 
 - Arabic: https://tamer-alagha.itch.io/free-it-checklist-ar
 - French: https://tamer-alagha.itch.io/free-it-checklist-fr
 - GitHub: https://github.com/tamer-alagha/it-support-checklist
+
+## Video
+
+**FixCredit (FXCR) — Prepaid Remote IT Support Credits on Ethereum**
+
+Watch for the FixCredit promo video on the FixCredit YouTube channel (link to be added once the company channel is published). In the meantime, learn more and buy support credit here: https://muse.ai/s/fixcredit-wxi7j7xjbexhxnxq/9ssPwN1iMg3ufrg3xMDNDto1Tt8J4AMe9pJs44csU8E
+
+- 1 FXCR = 15 minutes of remote IT support
+- 4 FXCR = 50 USDT
+- 12 FXCR = 135 USDT
+- 40 FXCR = 400 USDT
+- Total supply: 10,000 FXCR
+- Contract: `0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2`
+- Contact: fixcredit@muse.ai
+
+FXCR is a service credit for IT support. It is not an investment and carries no promise of profit.
