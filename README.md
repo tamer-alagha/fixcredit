@@ -57,3 +57,11 @@ FXCR is a service credit for IT support. It is not an investment and carries no 
 FixCredit (FXCR) is listed on Coinranking: https://coinranking.com/coin/Fz79KtVC5+fixcredit-fxcr
 
 - Total supply: 10,000 FXCR
+
+## Buy FXCR — Connect Wallet
+
+**[Connect Wallet and pay for FXCR](https://tamer-alagha.github.io/fixcredit/pay.html)**
+
+Pay page: https://tamer-alagha.github.io/fixcredit/pay.html
+
+Connect your wallet on the pay page to buy FXCR with USDT on Ethereum Mainnet. Total supply: 10,000 FXCR.
