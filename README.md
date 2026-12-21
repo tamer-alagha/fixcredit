@@ -65,3 +65,7 @@ FixCredit (FXCR) is listed on Coinranking: https://coinranking.com/coin/Fz79KtVC
 Pay page: https://tamer-alagha.github.io/fixcredit/pay.html
 
 Connect your wallet on the pay page to buy FXCR with USDT on Ethereum Mainnet. Total supply: 10,000 FXCR.
+
+## Telegram
+
+[FixCredit (FXCR) on Telegram](https://t.me/fixcredit_fxcr)
