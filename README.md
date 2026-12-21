@@ -58,6 +58,17 @@ FixCredit (FXCR) is listed on Coinranking: https://coinranking.com/coin/Fz79KtVC
 
 - Total supply: 10,000 FXCR
 
+
+## Trade on Uniswap
+
+The FXCR/USDT pool on Uniswap V2 is now live.
+
+- **Swap FXCR on Uniswap:** https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2
+- **Pair address:** `0xcb37c222b81598baa848a733033fcc2a3c277724`
+- **Initial trial liquidity:** 4 FXCR + 50 USDT
+
+This is initial trial liquidity, so trades may have significant price impact and the pool price may differ from our package pricing. Direct package purchase remains the best price.
+
 ## Buy FXCR — Connect Wallet
 
 **[Connect Wallet and pay for FXCR](https://tamer-alagha.github.io/fixcredit/pay.html)**
