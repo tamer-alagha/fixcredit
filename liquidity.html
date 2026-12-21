@@ -27,9 +27,9 @@ a{color:#7cc4ff}
   <img  src="logo.png"  alt="FixCredit-logo"  width="96"  height="96"  style="border-radius:50%">
 <h1>Add Liquidity</h1>
 <p class="sub">FXCR / USDT &middot; Uniswap V2 &middot; Ethereum Mainnet</p>
-<div class="row"><span>FXCR</span><strong>4 FXCR</strong></div>
+<div class="row"><span>FXCR</span><strong>5,000 FXCR</strong></div>
 <div class="row"><span>USDT</span><strong>50 USDT</strong></div>
-<p class="small">FXCR: 0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2<br>USDT: 0xdAC17F958D2ee523a2206206994597C13D831ec7<br>Uniswap V2 Router: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D</p>
+<p class="small">FXCR: 0xD41DBD690CE0C8Af893E336FD202d138869Bc90c<br>USDT: 0xdAC17F958D2ee523a2206206994597C13D831ec7<br>Uniswap V2 Router: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D</p>
 <button id="connectBtn">Connect Wallet</button>
 <div class="addr" id="address">Not connected</div>
 <p class="small" id="balances"></p>
@@ -39,10 +39,10 @@ a{color:#7cc4ff}
 <div id="error"></div>
 </div>
 <script>
-const FXCR = "0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2"; // 0 decimals
+const FXCR = "0xD41DBD690CE0C8Af893E336FD202d138869Bc90c"; // 18 decimals
 const USDT = "0xdAC17F958D2ee523a2206206994597C13D831ec7"; // 6 decimals
 const ROUTER = "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"; // Uniswap V2 Router
-const FXCR_AMOUNT = ethers.parseUnits("4", 0); // 4
+const FXCR_AMOUNT = ethers.parseUnits("5000", 18); // 5000
 const USDT_AMOUNT = ethers.parseUnits("50", 6); // 50000000
 const ERC20_ABI = [
   "function allowance(address owner, address spender) view returns (uint256)",
@@ -105,7 +105,7 @@ async function refreshBalances() {
   const usdt = new ethers.Contract(USDT, ERC20_ABI, provider);
   const fxcrBalance = await fxcr.balanceOf(account);
   const usdtBalance = await usdt.balanceOf(account);
-  balancesEl.textContent = "Balance: " + ethers.formatUnits(fxcrBalance, 0) + " FXCR \u00b7 " + ethers.formatUnits(usdtBalance, 6) + " USDT";
+  balancesEl.textContent = "Balance: " + ethers.formatUnits(fxcrBalance, 18) + " FXCR \u00b7 " + ethers.formatUnits(usdtBalance, 6) + " USDT";
   return { fxcrBalance, usdtBalance };
 }
 async function connectWallet() {
@@ -118,7 +118,7 @@ async function connectWallet() {
   addressEl.textContent = account;
   connectBtn.textContent = "Wallet Connected";
   addBtn.disabled = busy;
-  setStatus("Connected on Ethereum Mainnet. Ready to add 4 FXCR + 50 USDT.");
+  setStatus("Connected on Ethereum Mainnet. Ready to add 5,000 FXCR + 50 USDT.");
   await refreshBalances();
 }
 async function approveIfNeeded(token, symbol, amount, decimals, isUsdt) {
@@ -161,13 +161,13 @@ async function addLiquidity() {
     if (network.chainId !== 1n) throw new Error("Wrong network. Please switch MetaMask to Ethereum Mainnet (chainId 1).");
     const balances = await refreshBalances();
     if (balances && (balances.fxcrBalance < FXCR_AMOUNT || balances.usdtBalance < USDT_AMOUNT)) {
-      throw new Error("Insufficient balance: you have " + ethers.formatUnits(balances.fxcrBalance, 0) + " FXCR and " + ethers.formatUnits(balances.usdtBalance, 6) + " USDT. You need 4 FXCR and 50 USDT, plus ETH for gas.");
+      throw new Error("Insufficient balance: you have " + ethers.formatUnits(balances.fxcrBalance, 18) + " FXCR and " + ethers.formatUnits(balances.usdtBalance, 6) + " USDT. You need 5,000 FXCR and 50 USDT, plus ETH for gas.");
     }
     addStep("Step 1 of 3: Checking FXCR allowance...");
-    await approveIfNeeded(FXCR, "FXCR", FXCR_AMOUNT, 0, false);
+    await approveIfNeeded(FXCR, "FXCR", FXCR_AMOUNT, 18, false);
     addStep("Step 2 of 3: Checking USDT allowance...");
     await approveIfNeeded(USDT, "USDT", USDT_AMOUNT, 6, true);
-    addStep("Step 3 of 3: Adding liquidity (4 FXCR + 50 USDT)...");
+    addStep("Step 3 of 3: Adding liquidity (5,000 FXCR + 50 USDT)...");
     setStatus("Adding liquidity. Confirm the addLiquidity transaction in MetaMask...");
     const router = new ethers.Contract(ROUTER, ROUTER_ABI, signer);
     const deadline = Math.floor(Date.now() / 1000) + 20 * 60;
@@ -177,7 +177,7 @@ async function addLiquidity() {
     const receipt = await tx.wait();
     if (!receipt || receipt.status !== 1) throw new Error("addLiquidity transaction failed.");
     addStep("Liquidity added successfully. LP tokens were sent to " + account + ".");
-    setStatus("\u2705 Liquidity added: 4 FXCR + 50 USDT.");
+    setStatus("\u2705 Liquidity added: 5,000 FXCR + 50 USDT.");
     await refreshBalances();
   } catch (e) {
     console.error(e);
@@ -222,7 +222,7 @@ if (window.ethereum && window.ethereum.on) {
       setStatus("Wrong network. Switch MetaMask to Ethereum Mainnet (chainId 1), then reconnect.");
     } else if (account && !busy) {
       addBtn.disabled = false;
-      setStatus("Connected on Ethereum Mainnet. Ready to add 4 FXCR + 50 USDT.");
+      setStatus("Connected on Ethereum Mainnet. Ready to add 5,000 FXCR + 50 USDT.");
     }
   });
 }
