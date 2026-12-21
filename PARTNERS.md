@@ -33,7 +33,7 @@ Deeper liquidity matters for a support credit. It makes it easier for customers 
 
 That may include:
 
-- Liquidity providers interested in helping establish or deepen FXCR trading pairs
+- Liquidity providers interested in helping deepen FXCR trading pairs, including the live FXCR/USDT Uniswap V2 pool
 - Market makers and trading communities looking for early-stage utility tokens
 - Exchanges, aggregators, and listing platforms
 - IT service providers, resellers, and communities that want to offer prepaid support credits to their own customers
@@ -69,3 +69,14 @@ Most tokens ask holders to wait for a product. FXCR already has one: prepaid min
 If you provide liquidity, make markets, run a listing platform, or serve customers who need dependable IT help, we would like to hear from you.
 
 — The FixCredit team
+
+## Trade on Uniswap
+
+The FXCR/USDT pool on Uniswap V2 is now live.
+
+- **Swap FXCR on Uniswap:** https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2
+- **Pair address:** `0xcb37c222b81598baa848a733033fcc2a3c277724`
+- **Initial trial liquidity:** 4 FXCR + 50 USDT
+
+This is initial trial liquidity, so trades may have significant price impact and the pool price may differ from our package pricing. Direct package purchase remains the best price.
+
