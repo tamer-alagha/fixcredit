@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixCredit Migration — FXCR V2</title>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:#06121f; color:#eef6ff; font-family:Arial, Helvetica, sans-serif; display:flex; justify-content:center; padding:32px 16px; }
+  .card { width:100%; max-width:640px; background:#0c1d2f; border:1px solid #1d3d5c; border-radius:18px; padding:28px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  .logo { width:84px; height:84px; object-fit:contain; border-radius:50%; display:block; }
+  h1 { margin:16px 0 6px; font-size:32px; }
+  h2 { margin:0 0 8px; font-size:21px; }
+  .sub, .muted { color:#a9bfd3; line-height:1.5; }
+  .row { display:flex; justify-content:space-between; gap:16px; background:#071625; border:1px solid #1d3d5c; border-radius:12px; padding:14px 16px; margin:10px 0; }
+  .addr { color:#93a9bd; font-size:13px; line-height:1.7; word-break:break-all; }
+  .step { border:1px solid #1d3d5c; border-radius:14px; padding:18px; margin:18px 0; background:#0a1929; }
+  button { width:100%; border:0; border-radius:12px; padding:15px 18px; font-size:17px; font-weight:700; cursor:pointer; background:#25c05e; color:#04140a; margin-top:12px; }
+  button:hover:not(:disabled) { background:#32d66c; }
+  button:disabled { background:#3b4b5d; color:#9fb2c4; cursor:not-allowed; }
+  button.secondary { width:auto; padding:10px 16px; font-size:15px; background:#173754; color:#eef6ff; }
+  input { width:100%; padding:13px 14px; border-radius:10px; border:1px solid #2a4d70; background:#06121f; color:#eef6ff; font-size:15px; margin-top:8px; }
+  label { color:#c7d8e8; font-weight:700; }
+  .status { margin-top:14px; background:#06121f; border:1px solid #1d3d5c; border-radius:10px; padding:12px 14px; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:13px; line-height:1.6; word-break:break-all; white-space:pre-wrap; }
+  .status a { color:#54d98a; }
+  .error { color:#ff8a8a; }
+  .ok { color:#54d98a; }
+  .warn { background:#2a2110; border:1px solid #6b551d; color:#ffe1a1; border-radius:12px; padding:13px 15px; line-height:1.5; margin:16px 0; }
+  .big-address { display:none; margin-top:16px; padding:16px; border:2px solid #25c05e; border-radius:12px; background:#062016; text-align:center; }
+  .big-address .value { font-size:20px; font-weight:800; word-break:break-all; line-height:1.45; }
+  .big-address a { color:#54d98a; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="logo.png" alt="FixCredit logo">
+  <h1>FixCredit Migration</h1>
+  <p class="sub">Withdraw the old FXCR / USDT pool, deploy FixCredit V2 (10,000,000 supply, 18 decimals), then add new liquidity. Ethereum Mainnet · Uniswap V2.</p>
+
+  <div class="row"><span>Step 1</span><strong>Withdraw old liquidity</strong></div>
+  <div class="row"><span>Step 2</span><strong>Deploy new contract</strong></div>
+  <div class="row"><span>Step 3</span><strong>Add 5,000 FXCR + 50 USDT</strong></div>
+
+  <p class="addr">
+    Old FXCR: 0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2<br>
+    Old pair (LP token): 0xcb37c222b81598baa848a733033fcc2a3c277724<br>
+    USDT: 0xdAC17F958D2ee523a2206206994597C13D831ec7<br>
+    Uniswap V2 Router: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D
+  </p>
+
+  <div class="warn"><strong>Do the steps in order, one at a time.</strong> Confirm each transaction in your wallet and wait for it to finish before starting the next step. Nothing runs until you click a button.</div>
+
+  <button id="connectBtn" type="button">Connect Wallet</button>
+  <div id="walletStatus" class="status">Not connected</div>
+
+  <section class="step">
+    <h2>Step 1 — Withdraw old liquidity</h2>
+    <p class="muted">Approves your full old LP-token balance to the Uniswap V2 Router, then removes that liquidity (old FXCR + USDT are returned to your wallet).</p>
+    <button id="step1Btn" type="button" disabled>Step 1: Withdraw Old Liquidity</button>
+    <div id="status1" class="status">Waiting to connect wallet.</div>
+  </section>
+
+  <section class="step">
+    <h2>Step 2 — Deploy new contract</h2>
+    <p class="muted">Fetches <code>FixCreditV2.bytecode.txt</code> from this site and deploys FixCredit V2. Save the new address shown below.</p>
+    <button id="step2Btn" type="button" disabled>Step 2: Deploy New Contract</button>
+    <div id="status2" class="status">Waiting to connect wallet.</div>
+    <div id="newAddressBox" class="big-address">
+      <div class="muted">New FixCredit V2 contract address</div>
+      <div id="newAddress" class="value"></div>
+      <button id="copyBtn" class="secondary" type="button">Copy Address</button><br>
+      <a id="newAddressLink" href="#" target="_blank" rel="noopener">View on Etherscan</a>
+      <div id="copyStatus" class="muted"></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2>Step 3 — Add new liquidity</h2>
+    <p class="muted">Approves 5,000 new FXCR and 50 USDT to the Router, then adds liquidity: 5,000 FXCR + 50 USDT.</p>
+    <label for="manualAddress">New contract address</label>
+    <input id="manualAddress" type="text" placeholder="Paste the new contract address here if it is not filled in" autocomplete="off" spellcheck="false">
+    <button id="step3Btn" type="button" disabled>Step 3: Add New Liquidity</button>
+    <div id="status3" class="status">Waiting to connect wallet.</div>
+  </section>
+
+  <p class="muted">Connect MetaMask (or another injected wallet) on Ethereum Mainnet to continue. Keep enough ETH for gas for each approval and transaction.</p>
+</main>
+
+<script>
+const OLD_FXCR = "0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2";
+const OLD_PAIR = "0xcb37c222b81598baa848a733033fcc2a3c277724";
+const USDT = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
+const ROUTER = "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D";
+const FXCR_AMOUNT = 5000n * 10n ** 18n;
+const USDT_AMOUNT = 50n * 10n ** 6n;
+const STORAGE_KEY = "fixcreditV2Address";
+
+const ERC20_ABI = [
+  "function balanceOf(address owner) view returns (uint256)",
+  "function allowance(address owner, address spender) view returns (uint256)",
+  "function approve(address spender, uint256 amount) returns (bool)"
+];
+const ROUTER_ABI = [
+  "function removeLiquidity(address tokenA, address tokenB, uint256 liquidity, uint256 amountAMin, uint256 amountBMin, address to, uint256 deadline) returns (uint256 amountA, uint256 amountB)",
+  "function addLiquidity(address tokenA, address tokenB, uint256 amountADesired, uint256 amountBDesired, uint256 amountAMin, uint256 amountBMin, address to, uint256 deadline) returns (uint256 amountA, uint256 amountB, uint256 liquidity)"
+];
+
+let provider = null;
+let signer = null;
+let account = null;
+let busy = false;
+
+const $ = (id) => document.getElementById(id);
+const deadline = () => Math.floor(Date.now() / 1000) + 20 * 60;
+
+function clearStatus(step) { $("status" + step).textContent = ""; }
+function log(step, message, txHash, className) {
+  const box = $("status" + step);
+  const line = document.createElement("div");
+  if (className) line.className = className;
+  line.textContent = message;
+  if (txHash) {
+    line.appendChild(document.createTextNode(" "));
+    const a = document.createElement("a");
+    a.href = "https://etherscan.io/tx/" + txHash;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = txHash;
+    line.appendChild(a);
+  }
+  box.appendChild(line);
+}
+function errorMessage(err) {
+  if (!err) return "Unknown error.";
+  if (err.code === 4001 || err.code === "ACTION_REJECTED") return "Transaction rejected in wallet. Nothing was sent for this step.";
+  return err.shortMessage || err.reason || err.message || String(err);
+}
+function setButtons() {
+  const connected = Boolean(signer && account);
+  $("step1Btn").disabled = !connected || busy;
+  $("step2Btn").disabled = !connected || busy;
+  $("step3Btn").disabled = !connected || busy;
+  $("connectBtn").disabled = busy;
+}
+function requireWallet(step) {
+  if (!signer || !account) throw new Error("Connect your wallet first.");
+}
+async function ensureMainnet() {
+  const network = await provider.getNetwork();
+  if (network.chainId !== 1n) {
+    try {
+      await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
+    } catch (e) {
+      throw new Error("Please switch your wallet to Ethereum Mainnet, then try again. " + errorMessage(e));
+    }
+    provider = new ethers.BrowserProvider(window.ethereum);
+    signer = await provider.getSigner();
+    account = await signer.getAddress();
+    const again = await provider.getNetwork();
+    if (again.chainId !== 1n) throw new Error("Wallet is not on Ethereum Mainnet.");
+  }
+}
+async function approveIfNeeded(step, tokenAddress, amount, label) {
+  const token = new ethers.Contract(tokenAddress, ERC20_ABI, signer);
+  const allowance = await token.allowance(account, ROUTER);
+  if (allowance >= amount) {
+    log(step, label + " allowance is already enough. Skipping approval.");
+    return;
+  }
+  if (allowance > 0n) {
+    log(step, "Resetting existing " + label + " allowance to 0 first (required by USDT-style approvals). Confirm in wallet...");
+    const resetTx = await token.approve(ROUTER, 0n);
+    log(step, label + " allowance reset sent:", resetTx.hash);
+    await resetTx.wait();
+    log(step, label + " allowance reset confirmed.", null, "ok");
+  }
+  log(step, "Approving " + label + " to Router. Confirm in wallet...");
+  const tx = await token.approve(ROUTER, amount);
+  log(step, label + " approval sent:", tx.hash);
+  await tx.wait();
+  log(step, label + " approval confirmed.", null, "ok");
+}
+function showNewAddress(address) {
+  const checksummed = ethers.getAddress(address);
+  $("newAddress").textContent = checksummed;
+  $("newAddressBox").style.display = "block";
+  $("newAddressLink").href = "https://etherscan.io/address/" + checksummed;
+  $("manualAddress").value = checksummed;
+  localStorage.setItem(STORAGE_KEY, checksummed);
+  return checksummed;
+}
+
+async function connectWallet() {
+  const box = $("walletStatus");
+  try {
+    if (!window.ethereum) throw new Error("No injected wallet found. Install/open MetaMask, then reload this page.");
+    if (typeof ethers === "undefined") throw new Error("ethers library did not load. Check your connection and reload.");
+    box.textContent = "Connecting...";
+    provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    signer = await provider.getSigner();
+    account = await signer.getAddress();
+    await ensureMainnet();
+    box.textContent = "Connected: " + account + " (Ethereum Mainnet)";
+    $("connectBtn").textContent = "Wallet Connected";
+    [1, 2, 3].forEach((n) => { clearStatus(n); log(n, "Ready. Do the steps in order."); });
+  } catch (err) {
+    box.textContent = "Error: " + errorMessage(err);
+    box.classList.add("error");
+  } finally {
+    setButtons();
+  }
+}
+
+async function step1() {
+  clearStatus(1);
+  busy = true; setButtons();
+  try {
+    requireWallet(1);
+    await ensureMainnet();
+    const pair = new ethers.Contract(OLD_PAIR, ERC20_ABI, signer);
+    const lpBalance = await pair.balanceOf(account);
+    log(1, "Old LP-token balance: " + lpBalance.toString());
+    if (lpBalance === 0n) throw new Error("Your old LP-token balance is 0. There is no old liquidity to withdraw from this wallet (it may already have been withdrawn).");
+    await approveIfNeeded(1, OLD_PAIR, lpBalance, "old LP token");
+    const router = new ethers.Contract(ROUTER, ROUTER_ABI, signer);
+    log(1, "Removing old liquidity. Confirm in wallet...");
+    const tx = await router.removeLiquidity(OLD_FXCR, USDT, lpBalance, 0n, 0n, account, deadline());
+    log(1, "Remove-liquidity transaction sent:", tx.hash);
+    await tx.wait();
+    log(1, "Step 1 complete: old liquidity withdrawn to your wallet. Now do Step 2.", null, "ok");
+  } catch (err) {
+    log(1, "Error: " + errorMessage(err), null, "error");
+  } finally {
+    busy = false; setButtons();
+  }
+}
+
+async function step2() {
+  clearStatus(2);
+  busy = true; setButtons();
+  try {
+    requireWallet(2);
+    await ensureMainnet();
+    log(2, "Fetching FixCreditV2.bytecode.txt from this site...");
+    const response = await fetch("FixCreditV2.bytecode.txt", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not fetch FixCreditV2.bytecode.txt (HTTP " + response.status + "). Wait for GitHub Pages to update, then try again.");
+    let bytecode = (await response.text()).trim();
+    if (!bytecode.startsWith("0x")) bytecode = "0x" + bytecode;
+    if (!/^0x[0-9a-fA-F]+$/.test(bytecode) || bytecode.length < 10) throw new Error("Fetched bytecode does not look like valid hex bytecode. Deployment stopped.");
+    log(2, "Bytecode loaded (" + ((bytecode.length - 2) / 2) + " bytes). Deploying. Confirm in wallet...");
+    const factory = new ethers.ContractFactory([], bytecode, signer);
+    const contract = await factory.deploy();
+    const deployTx = contract.deploymentTransaction();
+    if (deployTx) log(2, "Deployment transaction sent:", deployTx.hash);
+    log(2, "Waiting for deployment to confirm...");
+    await contract.waitForDeployment();
+    const address = await contract.getAddress();
+    showNewAddress(address);
+    log(2, "Step 2 complete: new contract deployed at " + address + ". Address saved in this browser. Now do Step 3.", null, "ok");
+  } catch (err) {
+    log(2, "Error: " + errorMessage(err), null, "error");
+  } finally {
+    busy = false; setButtons();
+  }
+}
+
+async function step3() {
+  clearStatus(3);
+  busy = true; setButtons();
+  try {
+    requireWallet(3);
+    await ensureMainnet();
+    const raw = $("manualAddress").value.trim() || localStorage.getItem(STORAGE_KEY) || "";
+    if (!raw) throw new Error("No new contract address found. Do Step 2 first, or paste the new contract address in the box above.");
+    if (!ethers.isAddress(raw)) throw new Error("That new contract address is not a valid Ethereum address: " + raw);
+    const newFxcr = showNewAddress(raw);
+    log(3, "New FXCR: " + newFxcr);
+    log(3, "Adding 5,000 FXCR (" + FXCR_AMOUNT.toString() + ") + 50 USDT (" + USDT_AMOUNT.toString() + ").");
+    await approveIfNeeded(3, newFxcr, FXCR_AMOUNT, "new FXCR (5,000)");
+    await approveIfNeeded(3, USDT, USDT_AMOUNT, "USDT (50)");
+    const router = new ethers.Contract(ROUTER, ROUTER_ABI, signer);
+    log(3, "Adding new liquidity. Confirm in wallet...");
+    const tx = await router.addLiquidity(newFxcr, USDT, FXCR_AMOUNT, USDT_AMOUNT, FXCR_AMOUNT, USDT_AMOUNT, account, deadline());
+    log(3, "Add-liquidity transaction sent:", tx.hash);
+    await tx.wait();
+    log(3, "Step 3 complete: new FXCR / USDT liquidity added. Migration finished.", null, "ok");
+  } catch (err) {
+    log(3, "Error: " + errorMessage(err), null, "error");
+  } finally {
+    busy = false; setButtons();
+  }
+}
+
+$("connectBtn").addEventListener("click", connectWallet);
+$("step1Btn").addEventListener("click", step1);
+$("step2Btn").addEventListener("click", step2);
+$("step3Btn").addEventListener("click", step3);
+$("copyBtn").addEventListener("click", async () => {
+  const address = $("newAddress").textContent.trim();
+  if (!address) return;
+  try {
+    await navigator.clipboard.writeText(address);
+    $("copyStatus").textContent = "Copied.";
+  } catch (e) {
+    $("copyStatus").textContent = "Copy failed — select and copy the address manually.";
+  }
+});
+$("manualAddress").addEventListener("change", () => {
+  const raw = $("manualAddress").value.trim();
+  if (raw && ethers.isAddress(raw)) showNewAddress(raw);
+});
+
+(function restoreAddress() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved && typeof ethers !== "undefined" && ethers.isAddress(saved)) {
+    showNewAddress(saved);
+    clearStatus(2);
+    log(2, "Restored saved new contract address from this browser: " + saved);
+  }
+  setButtons();
+})();
+</script>
+</body>
+</html>
