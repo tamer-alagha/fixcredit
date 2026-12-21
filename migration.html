@@ -40,7 +40,7 @@
 
   <div class="row"><span>Step 1</span><strong>Withdraw old liquidity</strong></div>
   <div class="row"><span>Step 2</span><strong>Deploy new contract</strong></div>
-  <div class="row"><span>Step 3</span><strong>Add 5,000 FXCR + 50 USDT</strong></div>
+  <div class="row"><span>Step 3</span><strong>Add 4,000 FXCR + 40 USDT</strong></div>
 
   <p class="addr">
     Old FXCR: 0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2<br>
@@ -77,7 +77,7 @@
 
   <section class="step">
     <h2>Step 3 — Add new liquidity</h2>
-    <p class="muted">Approves 5,000 new FXCR and 50 USDT to the Router, then adds liquidity: 5,000 FXCR + 50 USDT.</p>
+    <p class="muted">Approves 4,000 new FXCR and 40 USDT to the Router, then adds liquidity: 4,000 FXCR + 40 USDT.</p>
     <label for="manualAddress">New contract address</label>
     <input id="manualAddress" type="text" placeholder="Paste the new contract address here if it is not filled in" autocomplete="off" spellcheck="false">
     <button id="step3Btn" type="button" disabled>Step 3: Add New Liquidity</button>
@@ -92,8 +92,8 @@ const OLD_FXCR = "0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2";
 const OLD_PAIR = "0xcb37c222b81598baa848a733033fcc2a3c277724";
 const USDT = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
 const ROUTER = "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D";
-const FXCR_AMOUNT = 5000n * 10n ** 18n;
-const USDT_AMOUNT = 50n * 10n ** 6n;
+const FXCR_AMOUNT = 4000n * 10n ** 18n;
+const USDT_AMOUNT = 40n * 10n ** 6n;
 const STORAGE_KEY = "fixcreditV2Address";
 
 const ERC20_ABI = [
@@ -277,9 +277,9 @@ async function step3() {
     if (!ethers.isAddress(raw)) throw new Error("That new contract address is not a valid Ethereum address: " + raw);
     const newFxcr = showNewAddress(raw);
     log(3, "New FXCR: " + newFxcr);
-    log(3, "Adding 5,000 FXCR (" + FXCR_AMOUNT.toString() + ") + 50 USDT (" + USDT_AMOUNT.toString() + ").");
-    await approveIfNeeded(3, newFxcr, FXCR_AMOUNT, "new FXCR (5,000)");
-    await approveIfNeeded(3, USDT, USDT_AMOUNT, "USDT (50)");
+    log(3, "Adding 4,000 FXCR (" + FXCR_AMOUNT.toString() + ") + 40 USDT (" + USDT_AMOUNT.toString() + ").");
+    await approveIfNeeded(3, newFxcr, FXCR_AMOUNT, "new FXCR (4,000)");
+    await approveIfNeeded(3, USDT, USDT_AMOUNT, "USDT (40)");
     const router = new ethers.Contract(ROUTER, ROUTER_ABI, signer);
     log(3, "Adding new liquidity. Confirm in wallet...");
     const tx = await router.addLiquidity(newFxcr, USDT, FXCR_AMOUNT, USDT_AMOUNT, FXCR_AMOUNT, USDT_AMOUNT, account, deadline());
