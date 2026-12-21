@@ -4,79 +4,60 @@ We are pleased to share two updates from FixCredit: FXCR is now live on Coinrank
 
 ## What FixCredit is
 
-FixCredit (FXCR) is a prepaid remote IT support credit on Ethereum. One FXCR is redeemable for 15 minutes of remote IT support. Customers can buy credits, hold them in their own wallet, and redeem them when they need help by sending FXCR to the wallet shown on our pay page, then contacting us on Telegram or by email to book a session.
+FixCredit (FXCR) is a prepaid remote IT support credit on Ethereum. 1,250 FXCR is redeemable for 15 minutes of remote IT support. Customers can buy credits, hold them in their own wallet, and redeem them when they need help by sending FXCR to the wallet shown on our pay page, then contacting us on Telegram or by email to book a session.
 
 - Token: FixCredit (FXCR), ERC-20 on Ethereum
-- Total supply: 10,000 FXCR
-- Contract: `0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2`
-- Etherscan: https://etherscan.io/token/0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2
+- Decimals: 18
+- Total supply: 10,000,000 FXCR
+- Contract: `0xD41DBD690CE0C8Af893E336FD202d138869Bc90c`
+- Etherscan: https://etherscan.io/token/0xD41DBD690CE0C8Af893E336FD202d138869Bc90c
 
-Support packages are simple and transparent:
+Support covers Windows, Outlook/Microsoft 365, VPN, Wi-Fi, printers, new-PC setup, and everyday IT problems in Arabic or English, by Tamer Al Agha, an IT support specialist with 17+ years of experience.
 
-| Package | FXCR | Price | Support time |
-| --- | ---: | ---: | --- |
-| 1 hour | 4 | 50 USDT | 1 hour |
-| 3 hours | 12 | 135 USDT | 3 hours |
-| 10 hours | 40 | 400 USDT | 10 hours |
+## Packages
 
-## Now live on Coinranking
+- 1,250 FXCR = 15 minutes of remote IT support (minimum support purchase)
+- Starter: 5,000 FXCR = 50 USDT — 1 hour of support
+- Growth: 15,000 FXCR = 135 USDT — 3 hours of support
+- Pro: 50,000 FXCR = 400 USDT — 10 hours of support
 
-FXCR is now listed on Coinranking, giving partners, customers, and the wider community a public reference page for the token:
+Buy directly: https://muse.ai/s/fixcredit-wxi7i7xibexhvxyn/9ssPwN1iMn3uifra3xMDNDtq1T+814AM
 
-https://coinranking.com/coin/Fz79KtVC5+fixcredit-fxcr
+Pay page: https://tamer-alagha.github.io/fixcredit/pay.html
 
-The Coinranking page is live in preview mode, so price and market data may not be displayed yet. We will share updates as market data becomes available.
+## Liquidity now
 
-## The liquidity partner opportunity
+The FXCR/USDT pool is live on Uniswap V2 (Ethereum Mainnet) with verified reserves of **4,000 FXCR + 40 USDT**, a starting price of **0.01 USDT per FXCR**.
 
-Deeper liquidity matters for a support credit. It makes it easier for customers to buy FXCR when they need help, and easier for holders to trade with less price impact. That is why we are inviting liquidity partners to talk with us.
+- Pair: `0x81723973f3a828943f320cd6e9ca539c538b8b77`
+- Swap: https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xD41DBD690CE0C8Af893E336FD202d138869Bc90c
 
-That may include:
+## Why partner with us
 
-- Liquidity providers interested in helping deepen FXCR trading pairs, including the live FXCR/USDT Uniswap V2 pool
-- Market makers and trading communities looking for early-stage utility tokens
-- Exchanges, aggregators, and listing platforms
-- IT service providers, resellers, and communities that want to offer prepaid support credits to their own customers
+1. **Real utility.** FXCR is backed by redeemable IT support time, not speculation alone. Every token maps to a service a customer can actually use.
+2. **Small, fixed supply.** 10,000,000 FXCR total. No mint function was added after deployment, so supply cannot be inflated later.
+3. **Early entry.** The pool is live at 0.01 USDT per FXCR. A partner who adds liquidity now helps set the market while the price is still low.
+4. **Price discovery.** A deeper Uniswap V2 pool means tighter spreads, more reliable pricing on aggregators like Coinranking, and easier entry for new buyers.
 
-Partnership terms are discussed directly with each partner. Nothing in this article is a promise or guarantee of returns. FXCR is a utility credit for IT support, and anyone considering providing liquidity should do their own due diligence, review the contract on Etherscan, and understand the risks of providing liquidity in any token market.
+## What we are asking for
 
-## Talk to us on Telegram
+We are looking for a liquidity partner to:
 
-The fastest way to reach the FixCredit team is Telegram:
+- Add FXCR/USDT liquidity on Uniswap V2 (Ethereum Mainnet), and
+- Keep that liquidity in place for an agreed period so buyers can enter and exit with confidence.
 
-https://t.me/fixcredit_fxcr
+In return, we offer co-marketing as our official liquidity partner, a listing mention on our pages, and first access to future FixCredit promotions.
 
-You can also contact us by email at fixcredit@muse.ai.
+## What we are not offering
 
-## All links
+FXCR is a prepaid support credit, not an investment. We do not promise profit, yield, or price appreciation. Any partner should do their own due diligence, verify the contract on Etherscan, and only commit funds they can afford to leave in the pool.
 
-- Coinranking (FXCR): https://coinranking.com/coin/Fz79KtVC5+fixcredit-fxcr
-- Telegram: https://t.me/fixcredit_fxcr
-- Buy FXCR: https://muse.ai/s/fixcredit-wxi7j7xjbexhxnxq/9ssPwN1iMg3ufrg3xMDNDto1Tt8J4AMe9pJs44csU8E
-- Pay with FXCR: https://tamer-alagha.github.io/fixcredit/pay.html
-- Etherscan: https://etherscan.io/token/0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2
-- GitHub repository: https://github.com/tamer-alagha/fixcredit
-- Free IT support checklist (GitHub): https://github.com/tamer-alagha/it-support-checklist
-- IT support checklist — English (itch.io): https://tamer-alagha.itch.io/free-it-checklist-en
-- IT support checklist — Arabic (itch.io): https://tamer-alagha.itch.io/free-it-checklist-ar
-- IT support checklist — French (itch.io): https://tamer-alagha.itch.io/free-it-checklist-fr
-- Email: fixcredit@muse.ai
+## Verify before you commit
 
-## Why partner with FixCredit?
+- Contract: `0xD41DBD690CE0C8Af893E336FD202d138869Bc90c`
+- Pair: `0x81723973f3a828943f320cd6e9ca539c538b8b77`
+- Etherscan: https://etherscan.io/token/0xD41DBD690CE0C8Af893E336FD202d138869Bc90c
+- Total supply: 10,000,000 FXCR, decimals 18
+- Swap: https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xD41DBD690CE0C8Af893E336FD202d138869Bc90c
 
-Most tokens ask holders to wait for a product. FXCR already has one: prepaid minutes of real remote IT support, with published package pricing, a total supply of 10,000 FXCR, a public Coinranking page, and a direct line to our team on Telegram.
-
-If you provide liquidity, make markets, run a listing platform, or serve customers who need dependable IT help, we would like to hear from you.
-
-— The FixCredit team
-
-## Trade on Uniswap
-
-The FXCR/USDT pool on Uniswap V2 is now live.
-
-- **Swap FXCR on Uniswap:** https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2
-- **Pair address:** `0xcb37c222b81598baa848a733033fcc2a3c277724`
-- **Initial trial liquidity:** 4 FXCR + 50 USDT
-
-This is initial trial liquidity, so trades may have significant price impact and the pool price may differ from our package pricing. Direct package purchase remains the best price.
-
+Do not trust copies or similar names. If the contract address does not match the one above exactly, it is not FixCredit.
