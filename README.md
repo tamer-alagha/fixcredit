@@ -4,10 +4,10 @@
 
 FixCredit is a prepaid remote IT support credit on Ethereum.
 
-- **1 FXCR = 15 minutes** of remote IT support
-- **4 FXCR = 50 USDT** — 1 hour
-- **12 FXCR = 135 USDT** — 3 hours
-- **40 FXCR = 400 USDT** — 10 hours
+- **1,250 FXCR = 15 minutes** of remote IT support
+- **5,000 FXCR = 50 USDT** — 1 hour
+- **15,000 FXCR = 135 USDT** — 3 hours
+- **50,000 FXCR = 400 USDT** — 10 hours
 
 Support covers Windows, Outlook/Microsoft 365, VPN, Wi-Fi, printers, new-PC setup, and everyday IT problems in Arabic or English, by Tamer Al Agha, an IT support specialist with 17+ years of experience.
 
@@ -15,68 +15,53 @@ Support covers Windows, Outlook/Microsoft 365, VPN, Wi-Fi, printers, new-PC setu
 
 Ethereum Mainnet:
 
-`0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2`
+`0xD41DBD690CE0C8Af893E336FD202d138869Bc90c`
 
-[Etherscan](https://etherscan.io/address/0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2)
+[Etherscan](https://etherscan.io/address/0xD41DBD690CE0C8Af893E336FD202d138869Bc90c)
+
+- Symbol: FXCR
+- Decimals: 18
+- Total supply: 10,000,000 FXCR
 
 ## Buy support credit
 
 Buy directly here:
 
-https://muse.ai/s/fixcredit-wxi7j7xjbexhxnxq/9ssPwN1iMg3ufrg3xMDNDto1Tt8J4AMe9pJs44csU8E
+https://muse.ai/s/fixcredit-wxi7i7xibexhvxyn/9ssPwN1iMn3uifra3xMDNDtq1T+814AM
 
-Pay in USDT on Ethereum (ERC-20 only). After payment confirmation, FXCR is transferred to the buyer's own Ethereum wallet. When support time is redeemed, the used FXCR is burned.
+Pay page:
 
-FXCR is a service credit for IT support. It is not an investment and carries no promise of profit or price appreciation.
+https://tamer-alagha.github.io/fixcredit/pay.html
 
-## Free IT checklist
+- Starter: 5,000 FXCR = 50 USDT
+- Growth: 15,000 FXCR = 135 USDT
+- Pro: 50,000 FXCR = 400 USDT
 
-- English: https://tamer-alagha.itch.io/free-it-checklist-en
-- Arabic: https://tamer-alagha.itch.io/free-it-checklist-ar
-- French: https://tamer-alagha.itch.io/free-it-checklist-fr
-- GitHub: https://github.com/tamer-alagha/it-support-checklist
+## Liquidity
 
-## Video
+Live Uniswap V2 pool (FXCR/USDT): **4,000 FXCR + 40 USDT** — price **0.01 USDT per FXCR**.
 
-**FixCredit (FXCR) — Prepaid Remote IT Support Credits on Ethereum**
+Pair: `0x81723973f3a828943f320cd6e9ca539c538b8b77`
 
-Watch for the FixCredit promo video on the FixCredit YouTube channel (link to be added once the company channel is published). In the meantime, learn more and buy support credit here: https://muse.ai/s/fixcredit-wxi7j7xjbexhxnxq/9ssPwN1iMg3ufrg3xMDNDto1Tt8J4AMe9pJs44csU8E
+[Swap FXCR on Uniswap](https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xD41DBD690CE0C8Af893E336FD202d138869Bc90c)
 
-- 1 FXCR = 15 minutes of remote IT support
-- 4 FXCR = 50 USDT
-- 12 FXCR = 135 USDT
-- 40 FXCR = 400 USDT
-- Total supply: 10,000 FXCR
-- Contract: `0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2`
-- Contact: fixcredit@muse.ai
+Liquidity page:
 
-FXCR is a service credit for IT support. It is not an investment and carries no promise of profit.
+https://tamer-alagha.github.io/fixcredit/liquidity.html
 
-## Listed on Coinranking
+## How it works
 
-FixCredit (FXCR) is listed on Coinranking: https://coinranking.com/coin/Fz79KtVC5+fixcredit-fxcr
+1. Choose a package on the pay page.
+2. Send USDT on Ethereum Mainnet.
+3. FXCR is sent to your wallet after confirmation.
+4. Redeem FXCR for remote IT support time.
 
-- Total supply: 10,000 FXCR
+## Verify before you buy
 
+Always verify the contract address above on Etherscan before buying. Do not trust copies or similar names.
 
-## Trade on Uniswap
+Official contract: `0xD41DBD690CE0C8Af893E336FD202d138869Bc90c`
 
-The FXCR/USDT pool on Uniswap V2 is now live.
+## Disclaimer
 
-- **Swap FXCR on Uniswap:** https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0xd363a2f2ae49a5c3164b8c83bd43cb6f7b417ca2
-- **Pair address:** `0xcb37c222b81598baa848a733033fcc2a3c277724`
-- **Initial trial liquidity:** 4 FXCR + 50 USDT
-
-This is initial trial liquidity, so trades may have significant price impact and the pool price may differ from our package pricing. Direct package purchase remains the best price.
-
-## Buy FXCR — Connect Wallet
-
-**[Connect Wallet and pay for FXCR](https://tamer-alagha.github.io/fixcredit/pay.html)**
-
-Pay page: https://tamer-alagha.github.io/fixcredit/pay.html
-
-Connect your wallet on the pay page to buy FXCR with USDT on Ethereum Mainnet. Total supply: 10,000 FXCR.
-
-## Telegram
-
-[FixCredit (FXCR) on Telegram](https://t.me/fixcredit_fxcr)
+FXCR is a prepaid support credit, not an investment. No profit is promised. Cryptocurrency transactions are irreversible — verify addresses carefully.
