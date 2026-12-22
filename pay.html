@@ -30,6 +30,7 @@
   <p class="sub">Buy FXCR with USDT on Ethereum mainnet.</p>
 
   <button id="connect" type="button">Connect Wallet</button>
+ <button type="button" onclick="window.ethereum.request({method:'wallet_watchAsset', params:{type:'ERC20', options:{address:'0xD41DBD690CE0C8Af893E336FD202d138869Bc90c', symbol:'FXCR', decimals:18, image:'https://raw.githubusercontent.com/tamer-alagha/fixcredit/main/logo.png'}}})" >Add FXCR to MetaMask</button>
   <p id="wallet">Wallet not connected.</p>
 
   <button class="buy" type="button" data-fxcr="5000" data-usdt="50">Buy 5,000 FXCR <span class="price">50 USDT</span></button>
